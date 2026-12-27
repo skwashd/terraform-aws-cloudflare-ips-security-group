@@ -49,10 +49,8 @@ jobs:
 
       - name: Init TFLint
         env:
-          # Recent tflint verifies plugin release attestations by default, and
-          # there is a known panic in that path when a token is present. Both
-          # the aws and dave-says plugins are public releases.
-          GITHUB_TOKEN: ""
+          # Authenticate the plugin downloads to avoid GitHub API rate limits.
+          GITHUB_TOKEN: ${{ github.token }}
         run: tflint --init
 
       - name: Run TFLint
